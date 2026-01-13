@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 2 – Intermediate Web Development</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #2e8b57;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* Contact Form */
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #2e8b57;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #256b45;
+        }
+
+        /* Responsive Layout */
+        .box-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .box {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* To-Do List */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: white;
+            margin: 5px 0;
+            padding: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 600px) {
+            .box-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Intermediate HTML, CSS & JavaScript</h1>
+    <p>Task-2 | ApexPlanet Internship</p>
+</header>
+
+<div class="container">
+
+    <!-- Contact Form -->
+    <form onsubmit="return validateForm()">
+        <h2>Contact Form</h2>
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="email" id="email" placeholder="Enter Email">
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Responsive Layout -->
+    <div class="box-container">
+        <div class="box">Flex Box 1</div>
+        <div class="box">Flex Box 2</div>
+        <div class="box">Flex Box 3</div>
+    </div>
+
+    <!-- To-Do List -->
+    <div style="margin-top:30px; max-width:400px; margin-inline:auto;">
+        <h2>To-Do List</h2>
+        <input type="text" id="taskInput" placeholder="New Task">
+        <button onclick="addTask()">Add Task</button>
+        <ul id="taskList"></ul>
+    </div>
+
+</div>
+
+<script>
+    // Form Validation
+    function validateForm() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+
+        if (name === "" || email === "") {
+            alert("All fields are required!");
+            return false;
+        }
+
+        alert("Form Submitted Successfully!");
+        return true;
+    }
+
+    // To-Do List
+    function addTask() {
+        let task = document.getElementById("taskInput").value;
+        if (task === "") return;
+
+        let li = document.createElement("li");
+        li.innerHTML = task + " <button onclick='this.parentElement.remove()'>X</button>";
+        document.getElementById("taskList").appendChild(li);
+        document.getElementById("taskInput").value = "";
+    }
+</script>
+
+</body>
+</html>
